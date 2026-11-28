@@ -105,7 +105,7 @@ class App:
         # Загружаем данные из БД
         self.load_catalog()
 
-        # Кнопка "Добавить в корзину" (доступна, если не гость)
+        # Кнопка "Добавить в корзину" 
         if self.current_user['role'] != 'guest':
             tk.Button(self.root, text="Добавить выбранный товар в корзину", command=self.add_to_cart, bg="blue",
                       fg="white").pack(pady=10)
@@ -221,7 +221,7 @@ class App:
             # Создаем уникальный номер заказа
             order_num = f"ORD-{date.today().strftime('%y%m%d')}-{self.current_user['id']}"
 
-            # 1. Вставляем заказ (БЕЗ RETURNING id, так как это MySQL)
+            # 1. Вставляем заказ 
             q1 = """
                 INSERT INTO orders (order_number, order_date, customer_full_name, created_by_user_id) 
                 VALUES (%s, CURRENT_DATE, %s, %s)
@@ -260,7 +260,7 @@ class App:
 
         tk.Button(btn_frame, text="Оформить заказ", command=checkout, bg="green", fg="white").pack(side=tk.LEFT, padx=5)
 
-    # ФУНКЦИИ ДЛЯ РАБОТЫ С ЗАКАЗАМИ (МЕНЕДЖЕР И АДМИН)
+    # ФУНКЦИИ ДЛЯ РАБОТЫ С ЗАКАЗАМИ 
     def open_orders_window(self):
         ord_win = tk.Toplevel(self.root)
         ord_win.title("Все заказы")
@@ -315,7 +315,7 @@ class App:
         tk.Button(btn_frame, text="Посмотреть состав", command=open_detail, bg="blue", fg="white").pack(side=tk.LEFT,
                                                                                                         padx=5)
 
-        # Кнопка удаления (доступна менеджеру и админу)
+        # Кнопка удаления 
         if self.current_user['role'] in ['admin', 'manager']:
             tk.Button(btn_frame, text="Удалить заказ", command=delete_order, bg="red", fg="white").pack(side=tk.LEFT,
                                                                                                         padx=5)
@@ -360,7 +360,7 @@ class App:
                 i['item_id'], i['name'], i['mod'], i['quantity'], f"{i['unit_price']} р.", f"{line_total} р."
             ))
 
-        # --- КНОПКА УДАЛЕНИЯ ПОЗИЦИИ (Только для Админа!) ---
+        #  КНОПКА УДАЛЕНИЯ ПОЗИЦИИ 
         if self.current_user['role'] == 'admin':
             def delete_item():
                 sel = tree.selection()
